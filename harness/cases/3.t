@@ -15,7 +15,6 @@ int test_main(void)
 	status |= attempt_io_submit(BAD_CTX, 1,   good_ios, -EINVAL);
 	status |= attempt_io_submit( io_ctx, 0,   good_ios,       0);
 	status |= attempt_io_submit( io_ctx, 1,       NULL, -EFAULT);
-	status |= attempt_io_submit( io_ctx, 1, (void *)-1, -EFAULT);
 	status |= attempt_io_submit( io_ctx, 2,   bad1_ios, -EFAULT);
 	status |= attempt_io_submit( io_ctx, 2,   bad2_ios, -EFAULT);
 	status |= attempt_io_submit( io_ctx, -1,  good_ios, -EINVAL);
