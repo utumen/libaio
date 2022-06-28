@@ -37,6 +37,14 @@ int test_main(void)
 	status |= attempt_rw(rwfd, buf, SIZE,  0,  READ, -EFAULT);
 
 	res = munmap(buf, page_size);			assert(res == 0);
+
+	/* As of  June 28th, 2022,  the RISC-V spec Volume 2 Section 4.3
+	 * version "20211203 Privileged Architecture v1.12, Ratified"
+	 * reserves the usage of  the PTE permission bit combination  of
+	 * "write+!read",   so the next test leads to undefined behavior
+	 * and should be disabled. */
+#ifndef __riscv
+
 	buf = mmap(0, page_size, PROT_WRITE, MAP_SHARED, rwfd, 0);
 	assert(buf != (char *)-1);
 
@@ -47,6 +55,8 @@ int test_main(void)
 		res = -errno;
 	status |= attempt_rw(rwfd, buf, SIZE,  0,  READ, SIZE);
 	status |= attempt_rw(rwfd, buf, SIZE,  0, WRITE, res);
+
+#endif
 
 	return status;
 }
