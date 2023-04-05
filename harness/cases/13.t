@@ -35,7 +35,7 @@ int test_main(void)
 	status |= attempt_io_submit(io_ctx, IOS, iocb_list, IOS);
 
 	for (i=0; i<IOS; i++) {
-		struct timespec ts = { tv_sec: 30, tv_nsec: 0 };
+		struct timespec ts = { .tv_sec = 30, .tv_nsec = 0 };
 		struct io_event event;
 		struct iocb *iocb;
 
