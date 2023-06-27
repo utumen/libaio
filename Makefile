@@ -8,6 +8,8 @@ prefix=/usr
 includedir=$(prefix)/include
 libdir=$(prefix)/lib
 
+.PHONY: all install clean
+
 default: all
 
 all:
